@@ -1,4 +1,4 @@
-Got it—here’s a clean step-by-step you can follow:
+
 
 1. Download the project
 
