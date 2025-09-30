@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>User List</title>
+<style> 
+body {
+    background-image: url('https://tse4.mm.bing.net/th/id/OIP.aYnB9CphFJP5SdExFF6h4gHaEo?rs=1&pid=ImgDetMain&o=7&rm=3');  /* ✅ static image path */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+	<div align="center">
+		<h1>Students List</h1>
+
+		<!-- ✅ Search Bar -->
+		<form action="/search-user" method="get">
+			<input type="text" name="keyword" placeholder="Search by name" required>
+			<button type="submit">Search</button>
+		</form>
+		<br>
+
+		<!-- ✅ Message (if needed) -->
+		<p th:text="${message}"></p>
+
+		<table border="1">
+			<tr>
+				<th>Name</th>
+				<th>Roll_no</th>
+				<th>Email</th>
+				<th>ImageUrl</th>
+				<th>Gender</th>
+				<th>Religion</th>
+				<th>Address</th>
+				<th>Password</th>
+				<th>Actions</th>
+			</tr>
+
+			<tr th:each="u : ${user}">
+				<td th:text="${u.name}"></td>
+				<td th:text="${u.rollNo}"></td>
+				<td th:text="${u.email}"></td>
+				<td><img th:src="${u.imageUrl}" height="100px" width="100px"></td>
+				<td th:text="${u.gender}"></td>
+				<td th:text="${u.religion}"></td>
+				<td th:text="${u.address}"></td>
+				<td th:text="${u.password}"></td>
+				<td>
+					<a th:href="'/edit?id='+${u.id}"><button>Edit</button></a>
+					<a th:href="'/delete?id='+${u.id}"><button>Delete</button></a>
+				</td>
+			</tr>
+		</table>
+		<a href="/"><button>Back</button></a>
+	</div>
+</body>
+</html>

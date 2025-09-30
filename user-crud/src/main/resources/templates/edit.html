@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Student Record</title>
+<style> 
+body {
+    background-image: url('https://tse4.mm.bing.net/th/id/OIP.aYnB9CphFJP5SdExFF6h4gHaEo?rs=1&pid=ImgDetMain&o=7&rm=3');  /* ✅ static image path */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+<div align="center">
+    <h1>Edit Student Record</h1>
+
+    <form action="/update-user" method="post">
+        <input type="hidden" name="id" th:value="${user.id}">
+
+        Name: <input type="text" name="name" th:value="${user.name}"><br><br>
+
+        Roll No: <input type="text" name="rollNo" th:value="${user.rollNo}"><br><br>
+
+        Email ID: <input type="text" name="email" th:value="${user.email}"><br><br>
+
+        Image URL: <input type="text" name="imageUrl" th:value="${user.imageUrl}"><br><br>
+
+        Gender:
+        <select name="gender">
+            <option value="Male" th:selected="${user.gender == 'Male'}">Male</option>
+            <option value="Female" th:selected="${user.gender == 'Female'}">Female</option>
+            <option value="Others" th:selected="${user.gender == 'Others'}">Others</option>
+        </select><br><br>
+
+        Religion:
+        <select name="religion">
+            <option value="Hindu" th:selected="${user.religion == 'Hindu'}">Hindu</option>
+            <option value="Muslim" th:selected="${user.religion == 'Muslim'}">Muslim</option>
+            <option value="Others" th:selected="${user.religion == 'Others'}">Others</option>
+        </select><br><br>
+
+        Address: <input type="text" name="address" th:value="${user.address}"><br><br>
+
+        Password: <input type="text" name="password" th:value="${user.password}"><br><br>
+
+        <button type="submit">Update</button>
+    </form>
+</div>
+</body>
+</html>
