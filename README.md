@@ -31,7 +31,7 @@
 7. Verify it’s running
 
 * Check the **Console** for “Started …” message.
-* If it exposes a web API/UI, open the shown URL (often `http://localhost:8080`).
+* If it exposes a web API/UI, open the shown URL (often `http://localhost:9876`).
 
 **Optional fixes if something breaks**
 
